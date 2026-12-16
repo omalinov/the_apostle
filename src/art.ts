@@ -1,8 +1,14 @@
+import { poses, WalkCycle } from "./walk";
 import type Phaser from "phaser";
 import { blocks, width, height, sites } from "./world";
 
-// Pixel bounds in the two transparent source sheets.
+// Pixel bounds for scenery and standing characters.
+const covers = {
+  hayCart: [110, 18, 790, 690],
+  rugs: [1270, 0, 820, 710],
+} as const;
 const scenery = {
+  ...covers,
   house: [0, 0, 642, 676],
   tree: [644, 0, 610, 659],
   stall: [20, 700, 568, 535],
@@ -40,17 +46,19 @@ export function district(scene: Phaser.Scene) {
   }
   c.filter = "none";
   c.translate(80, 200);
-  const sheet = scene.textures.get("market");
+  const textureFor = (frame: string) =>
+    scene.textures.get(frame in covers ? "cover" : "market");
   for (const [id, rect] of Object.entries(scenery))
-    sheet.add(id, 0, rect[0], rect[1], rect[2], rect[3]);
+    textureFor(id).add(id, 0, rect[0], rect[1], rect[2], rect[3]);
   const sprites = blocks.map(({ kind, x, y, w }) => {
     const frame = kind === "inn" || kind === "committee" ? "house" : kind;
     const rect = scenery[frame];
+    const sheet = textureFor(frame);
     const size =
       frame === "tree" ? 158 + (x % 68) : w + (frame === "house" ? 52 : 22);
     const h = (size * rect[3]) / rect[2];
     const sprite = scene.add
-      .image(x, y + 5, "market", frame)
+      .image(x, y + 5, sheet.key, frame)
       .setOrigin(0.5, 1)
       .setDisplaySize(size, h)
       .setDepth(y);
@@ -113,6 +121,30 @@ export function district(scene: Phaser.Scene) {
     .ellipse(0, 0, 43, 15, 0x391b12, 0.38)
     .setStrokeStyle(1.6, 0xffe399);
   const player = figure("hero", 0, 0);
+  const walkSheet = scene.textures.get("levski-walk");
+  poses.forEach(([center, sole], i) =>
+    walkSheet.add(String(i), 0, center - 165, sole - 410, 330, 414),
+  );
+  const cycle = new WalkCycle();
+  function drawPlayer(x: number, y: number, dx: number, dy: number) {
+    const pose = cycle.step(dx, dy);
+    if (pose === null) {
+      if (player.texture !== cast)
+        player
+          .setTexture("people", "hero")
+          .setOrigin(0.5, 1)
+          .setDisplaySize(people.hero[2] * 0.084, 74);
+    } else if (
+      player.texture !== walkSheet ||
+      player.frame.name !== String(pose)
+    ) {
+      player
+        .setTexture("levski-walk", String(pose))
+        .setOrigin(0.5, 410 / 414)
+        .setScale(0.185);
+    }
+    player.setPosition(x, y).setDepth(y).setFlipX(cycle.left);
+  }
   const marker = scene.add
     .text(0, 0, "◆", {
       fontSize: "17px",
@@ -126,5 +158,5 @@ export function district(scene: Phaser.Scene) {
     .setZoom(1.5)
     .setBounds(-20, -95, width + 40, height + 165)
     .startFollow(ring, true);
-  return { player, ring, marker, sprites };
+  return { player, drawPlayer, ring, marker, sprites };
 }

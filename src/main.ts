@@ -1,8 +1,12 @@
+import { distance } from "./navigation";
+import { advance, patrols, shelterAt, shelters } from "./stealth";
+import { watch } from "./watch";
 import Phaser from "phaser";
 import { languages } from "./locales";
 import { district } from "./art";
 import {
   act,
+  canLeave,
   fresh,
   move,
   nearby,
@@ -19,6 +23,17 @@ main.append(hud);
 let t = languages.bg,
   s = fresh(),
   locked = true;
+let checkpoint = { ...s },
+  guards = patrols(),
+  hidden = false;
+function reset(retry = false) {
+  if (!retry) checkpoint = fresh();
+  s = { ...checkpoint };
+  guards = patrols();
+  hidden = false;
+  locked = false;
+  close();
+}
 const keys = new Set<string>();
 function close() {
   panel.close();
@@ -69,15 +84,14 @@ function summary() {
 }
 function choose(a: Action) {
   return () => {
-    act(s, a);
+    act(s, a, guards);
+    checkpoint = { ...s };
     if (s.stage === "finished") {
       locked = true;
       show(t.result, summary(), [
         t.restart,
         () => {
-          s = fresh();
-          locked = false;
-          close();
+          reset();
         },
       ]);
     } else close();
@@ -116,6 +130,8 @@ function interact() {
         back,
       );
     case "funded":
+      if (!canLeave(guards))
+        return show(t.exit, "<p>" + t.exitBlocked + "</p>", back);
       return show(t.exit, summary(), [t.leave, choose("leave")], back);
   }
 }
@@ -125,15 +141,29 @@ panel.oncancel = (e) => {
 };
 window.onblur = () => keys.clear();
 class Town extends Phaser.Scene {
+  drawWatch!: ReturnType<typeof watch>;
   art!: ReturnType<typeof district>;
   preload() {
-    for (const id of ["market", "people", "stones"])
+    for (const id of [
+      "market",
+      "people",
+      "stones",
+      "cover",
+      "watchman",
+      "levski-walk",
+    ])
       this.load.image(id, "./assets/" + id + ".png");
   }
   create() {
     this.art = district(this);
+    this.drawWatch = watch(this);
     // Handle Escape before native dialog cancellation and Phaser's queued input.
     window.addEventListener("keydown", (e) => {
+      if (e.code === "KeyH" && !panel.open && !e.repeat && shelterAt(s)) {
+        hidden = !hidden;
+        keys.clear();
+        return;
+      }
       if (e.code !== "Escape") return;
       e.preventDefault();
       if (locked || e.repeat) return;
@@ -141,7 +171,7 @@ class Town extends Phaser.Scene {
       else pause();
     });
     this.input.keyboard!.on("keydown", (e: KeyboardEvent) => {
-      if (e.repeat || e.code === "Escape") return;
+      if (e.repeat || e.code === "Escape" || e.code === "KeyH") return;
       if (panel.open) {
         if (
           e.code === "KeyJ" &&
@@ -162,20 +192,36 @@ class Town extends Phaser.Scene {
     this.input.keyboard!.on("keyup", (e: KeyboardEvent) => keys.delete(e.code));
     title();
   }
-  update(time: number, dt: number) {
+  update(_time: number, dt: number) {
+    const startX = s.x,
+      startY = s.y;
     const down = (a: string, b: string) => Number(keys.has(a) || keys.has(b));
     const dx = down("KeyD", "ArrowRight") - down("KeyA", "ArrowLeft"),
       dy = down("KeyS", "ArrowDown") - down("KeyW", "ArrowUp");
-    if (!panel.open) move(s, dx, dy, dt, !!down("ShiftLeft", "ShiftRight"));
-    const { player, ring, marker, sprites } = this.art;
+    if (!panel.open) {
+      if (dx || dy) hidden = false;
+      move(s, dx, dy, dt, !!down("ShiftLeft", "ShiftRight"));
+      for (const guard of guards) advance(guard, s, hidden, dt);
+      if (guards.some((g) => g.suspicion >= 100)) {
+        locked = true;
+        show(
+          t.caught,
+          "<p>" + t.recovery + "</p>",
+          [t.retry, () => reset(true)],
+          [t.restart, () => reset()],
+        );
+      }
+    }
+    this.drawWatch(guards);
+    this.art.player.setVisible(!hidden);
+    this.art.ring.setVisible(!hidden);
+    const { drawPlayer, ring, marker, sprites } = this.art;
     ring.setPosition(s.x, s.y).setDepth(s.y - 0.1);
-    player
-      .setPosition(s.x, s.y + (dx || dy ? Math.sin(time / 60) * 2 : 0))
-      .setDepth(s.y);
-    if (dx) player.setFlipX(dx < 0);
+    drawPlayer(s.x, s.y, s.x - startX, s.y - startY);
     for (const obj of sprites)
       obj.setAlpha(
-        obj.y > s.y &&
+        !hidden &&
+          obj.y > s.y &&
           obj.y - s.y < obj.displayHeight &&
           Math.abs(obj.x - s.x) < obj.displayWidth / 2
           ? 0.42
@@ -184,13 +230,42 @@ class Town extends Phaser.Scene {
     const p = sites[target[s.stage]],
       site = nearby(s);
     marker.setPosition(p.x, p.y - 89);
-    const arrow = "→↘↓↙←↖↑↗"[
-      (Math.round((Math.atan2(p.y - s.y, p.x - s.x) * 4) / Math.PI) + 8) % 8
-    ];
+    const direction = (point: { x: number; y: number }) =>
+      "→↘↓↙←↖↑↗"[
+        (Math.round((Math.atan2(point.y - s.y, point.x - s.x) * 4) / Math.PI) +
+          8) %
+          8
+      ];
+    const arrow = direction(p);
     hud.hidden = locked;
     main.dataset.x = String(Math.round(s.x));
     main.dataset.y = String(Math.round(s.y));
-    const html = `<div>${t.hero}<br><b>◉ &nbsp;${s.funds} ${t.coin}</b></div><div>${t.quest}<br><b>${arrow} &nbsp;${t[s.stage]}</b></div><div>J &nbsp;${t.journal}　 Esc &nbsp;${t.pause}</div>${site ? "<div>E　" + t[site] + "</div>" : ""}`;
+    for (const guard of guards) {
+      main.dataset[guard.id + "X"] = String(Math.round(guard.x));
+      main.dataset[guard.id + "Y"] = String(Math.round(guard.y));
+    }
+    const risk = Math.max(...guards.map((g) => g.suspicion));
+    const chasing = guards.some((g) => g.chasing);
+    const cover = shelters.reduce((a, b) =>
+      distance(s, a) < distance(s, b) ? a : b,
+    );
+    const warning = hidden
+      ? t.hidden
+      : chasing
+        ? t.seen
+        : risk > 0
+          ? t.fading
+          : "";
+    const nearbyCover = shelterAt(s);
+    const hint = nearbyCover
+      ? hidden
+        ? t.leaveCover + " · " + t[nearbyCover.object.kind]
+        : t.hide + " · " + t[nearbyCover.object.kind]
+      : chasing
+        ? direction(cover) + " " + t[cover.object.kind]
+        : "";
+    const status = [warning, hint].filter(Boolean).join(" · ");
+    const html = `<div>${t.hero}<br><b>◉ &nbsp;${s.funds} ${t.coin}</b></div><div>${t.quest}<br><b>${arrow} &nbsp;${t[s.stage]}</b></div><div>J &nbsp;${t.journal}　 Esc &nbsp;${t.pause}</div>${site ? "<div>E　" + t[site] + "</div>" : ""}${status ? "<div class=warning>" + status + "</div>" : ""}`;
     if (hud.dataset.content !== html) {
       hud.innerHTML = html;
       hud.dataset.content = html;

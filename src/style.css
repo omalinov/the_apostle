@@ -123,3 +123,11 @@ aside div:first-child::before {
   background: url("/assets/people.png") -36px -5px / 534px auto no-repeat;
   border-right: 1px solid #98754d;
 }
+aside div.warning {
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffe091;
+  font-weight: bold;
+  bottom: auto;
+}

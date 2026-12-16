@@ -1,5 +1,18 @@
 export const languages = {
   bg: {
+    seen: "Преследват те!",
+    exitBlocked:
+      "Не можеш да напуснеш Карлово, докато те преследват. Скрий се с H при килимите или каруцата със сено.",
+    rugs: "Килими",
+    hayCart: "Каруца със сено",
+    caught: "Заловен си",
+    fading: "Подозрението спада",
+    hide: "H · Скрий се",
+    hidden: "На сигурно място",
+    leaveCover: "H · Излез",
+    retry: "От последната стъпка",
+    recovery:
+      "Върни се до последното решение или започни отначало. Избягвай осветените сектори или се скрий с H зад килимите или в каруцата със сено.",
     title: "Апостолът",
     start: "Влез в Карлово",
     lang: "English",
@@ -9,7 +22,8 @@ export const languages = {
     journal: "Дневник",
     pause: "Пауза",
     close: "Назад",
-    controls: "WASD / стрелки за движение · Shift за бавен ход · E за действие",
+    controls:
+      "WASD / стрелки за движение · Shift за бавен ход · E за действие · H за укритие при килимите или каруцата",
     quest: "Дарението на търговеца",
     merchant: "Стоян · търговец",
     delegate: "Никола · представител",
@@ -41,6 +55,19 @@ export const languages = {
     finished: "Край",
   },
   en: {
+    seen: "In pursuit!",
+    exitBlocked:
+      "You can’t leave Karlovo during a chase. Press H at the rug rack or hay cart to hide.",
+    rugs: "Rug rack",
+    hayCart: "Hay cart",
+    caught: "Caught",
+    fading: "Suspicion falling",
+    hide: "H · Hide",
+    hidden: "Hidden",
+    leaveCover: "H · Step out",
+    retry: "Retry checkpoint",
+    recovery:
+      "Resume at your last decision or start over. Avoid the amber cones or press H to hide behind the rugs or in the hay cart.",
     title: "The Apostle",
     start: "Enter Karlovo",
     lang: "Български",
@@ -50,7 +77,8 @@ export const languages = {
     journal: "Journal",
     pause: "Paused",
     close: "Back",
-    controls: "WASD / arrows to move · Shift to walk slowly · E to interact",
+    controls:
+      "WASD / arrows to move · Shift to walk slowly · E to interact · H to hide by the rugs or hay cart",
     quest: "A Merchant’s Contribution",
     merchant: "Stoyan · Merchant",
     delegate: "Nikola · Representative",

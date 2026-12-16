@@ -1,12 +1,24 @@
 ---
 name: visual
-description: Compare live Karlovo gameplay screenshots with the approved visual reference and prioritize visual discrepancies.
+description: Implement and verify visual improvements in The Apostle’s playable game, including character animation, scenery, lighting, camera and UI. Use for visual changes or explicit visual reviews.
 ---
 
-Follow AGENTS.md. Work solo unless the user explicitly requests delegation. Reuse current context and inspect only relevant files.
+Follow AGENTS.md. Work solo unless the user explicitly requests delegation. Preserve unrelated edits and gameplay behavior.
 
-Read the current gate in docs/ROADMAP.md and the relevant art phase in docs/ART_AND_HISTORY.md. Run npm run test:e2e or drive the local build to the square. Confirm movement and interaction. Use fresh docs/screenshots/karlovo.png and quest-bg.png or equivalent captures, recording viewport and locale. If blocked, use identified user captures with their limitations or report missing evidence.
+**Implement by default.** Apply the requested change directly to the playable game, including asset creation or editing, loading and runtime integration as needed. When invoked without a specific target, compare current gameplay to the approved reference and implement the highest-impact improvement within the current milestone. Keep owner approval open for art direction and batch production.
 
-View the actual images alongside docs/reference/karlovo-visual-target.png with an image viewer. Compare angle, scale, curved lane appearance, readable walkable edges, feet and depth ordering, Revival materials, light, silhouettes and HUD contrast. Check quest text and Cyrillic legibility on the panel. Allow clearer camera angles and early placeholders. Never use the concept as a level or UI source.
+If the user explicitly requests only a review, plan or standalone preview, respect that scope and leave the playable game unchanged. For reviews, rank visible issues by player impact, location and suggested remedy.
 
-Return capture paths and a short ranked list with visible location, player impact and suggested remedy. Separate current gate issues from later polish. Leave code and art unchanged. Art approval stays with the owner.
+## Inspect and implement
+
+Read the current gate in docs/ROADMAP.md and the relevant art phase in docs/ART_AND_HISTORY.md. Follow the repository’s pre-implementation reading rules. Inspect live gameplay and compare it with docs/reference/karlovo-visual-target.png using an image viewer. Use the concept for direction only. Never use it as a level or UI source.
+
+Focus on the requested feature. Check relevant details such as perspective, scale, walkable edges, foot placement, depth ordering, Revival materials, lighting, silhouettes, HUD contrast and Bulgarian Cyrillic legibility. Reuse suitable local assets. Store new runtime assets in the project and document their provenance in docs/ASSETS.md.
+
+For animation, connect the frames to actual gameplay state. For walking, drive the stride from distance traveled, keep feet anchored and stop stepping when blocked, idle or paused. A sprite sheet or standalone preview alone does not complete an in-game change.
+
+## Verify and report
+
+Run npm run typecheck, npm test, npm run build and npm run test:e2e where available. Exercise the changed feature in the browser, including movement and interaction. Inspect fresh captures in docs/screenshots/ and record viewport and locale. For motion, inspect multiple frames or a recording across relevant transitions and speeds. Fix in-scope issues and verify again.
+
+Update docs/BUILD_LOG.md and README.md as applicable. Report what changed in the game, capture paths, checks, remaining limitations and any required owner review. If blocked, identify the exact missing verification or implementation.

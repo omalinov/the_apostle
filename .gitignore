@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+/docs/screenshots/
+playwright-report/
+blob-report/
+coverage/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "name": "the-apostle",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "test": "vitest run tests/*.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "4.0.18",
+    "@playwright/test": "^1.57.0",
+    "prettier": "^3.7.0"
+  }
+}

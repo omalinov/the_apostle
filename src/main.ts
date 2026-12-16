@@ -126,6 +126,10 @@ panel.oncancel = (e) => {
 window.onblur = () => keys.clear();
 class Town extends Phaser.Scene {
   art!: ReturnType<typeof district>;
+  preload() {
+    for (const id of ["market", "people", "stones"])
+      this.load.image(id, "./assets/" + id + ".png");
+  }
   create() {
     this.art = district(this);
     // Handle Escape before native dialog cancellation and Phaser's queued input.
@@ -168,10 +172,12 @@ class Town extends Phaser.Scene {
     player
       .setPosition(s.x, s.y + (dx || dy ? Math.sin(time / 60) * 2 : 0))
       .setDepth(s.y);
-    if (dx) player.setFlipX(dx > 0);
+    if (dx) player.setFlipX(dx < 0);
     for (const obj of sprites)
       obj.setAlpha(
-        obj.y > s.y && obj.y - s.y < 220 && Math.abs(obj.x - s.x) < 150
+        obj.y > s.y &&
+          obj.y - s.y < obj.displayHeight &&
+          Math.abs(obj.x - s.x) < obj.displayWidth / 2
           ? 0.42
           : 1,
       );
@@ -197,8 +203,8 @@ new Phaser.Game({
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
-    width: 1024,
-    height: 576,
+    width: 1344,
+    height: 756,
   },
   scene: Town,
 });

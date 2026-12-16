@@ -1,6 +1,10 @@
 # Art direction and historical integrity
 
 ## Approved visual reference
+[View the owner’s original upload](reference/karlovo-owner-target.png) · [Project reference](reference/karlovo-visual-target.png)
+
+Both images share the same 1672 × 941 RGB pixels. For the first square comparison, look at the exposed side of the left house, the curved wall leading uphill behind Levski and the shadows crossing the lane. Keep the route readable at the player's feet.
+
 Open reference/karlovo-visual-target.png. This is the original generated concept screenshot explicitly liked by the project owner. It sets the look, not literal art dimensions, exact map, historical evidence, or guaranteed final fidelity.
 
 Target: three-quarter overhead angle, hand-painted textured worlds, limewashed upper walls, dark timber, stone masonry, red terracotta roof tiles, warm late-afternoon light, muted greens/ochre, narrow cobbled lanes, courtyards and small market stalls. Characters have clear readable silhouettes and plausible period-inspired attire. Player ring, subtle fictional detection cone, small portrait HUD for funds/provisions/suspicion, modest quest tracker and unobtrusive journal/map/satchel hotkeys.

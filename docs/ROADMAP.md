@@ -7,6 +7,9 @@ Scaffold Phaser 3 + TS + Vite + Vitest, lockfile, strict checks, localization, t
 Original coherent placeholder district, angled top-down rendering, character controls, camera, collisions, 3 fictional NPCs (merchant, representative, host), full-text quest Accept/Decline with objective/reward, journal and restrained HUD; physically collect donation, visit committee and allocate funds, exit/results and restart. English/Bulgarian. Use screenshot as visual style guide; generate small reusable original textures rather than build an elaborate art pipeline now.
 Gate: complete entire mission from fresh state; can't walk through walls, accept remotely, duplicate reward, transfer remotely, skip objective, or get stuck by declining. Restart works, both locales reviewed, tests and build pass. Browser screenshots and user review.
 
+## M1.5 — Market square visual review
+Review the playable square against the owner reference before expanding the art kit or starting stealth. Check perspective, material detail, character readability and navigation.
+
 ## M2 — Stealth
 Add two fictional guards, authored perception/occlusion, alerts/suspicion/decay, two explicit hiding spots, detection/checkpoint/restart, optional debug. Gate: distinguish seen vs obstructed; meaningful warnings, alternative route, hide, recover or retry, finish mission with no stealth softlock.
 

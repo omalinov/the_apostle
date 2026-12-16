@@ -13,3 +13,13 @@ The first browser run reproduced a pause menu opening when Escape dismissed the 
 Next gate is player review of M1 movement, placeholder art and quest readability. M2 stealth waits for approval.
 
 Checkpoint verification repeated all four checks successfully, including mission completion and restart in Chromium. Player review remains open.
+
+## 2026-12-16 — M1.5 market square preview
+
+Replaced geometric placeholders with independent local scenery and character frames. The existing district shares the preview kit. World positions, collision and quest rules are unchanged. Cached the paving tile before bending its courses to reduce startup cost. Added projected scenery shadows, closer framing, a portrait and a parchment tracker. Both locales now direct players south to Rada because green doors repeat.
+
+Typecheck, seven Vitest tests, Vite build and Chromium completion through restart passed. The build retains the large JS chunk warning. Review docs/screenshots/karlovo.png (English) and quest-bg.png (Bulgarian), both 1280 × 720.
+
+The square is still open, house and stall designs repeat and standing figures still use simple movement bobbing. M1 player review and M1.5 art approval remain open before expansion or M2.
+
+Checkpoint verification passed typecheck, seven unit tests, production build and the Chromium mission through restart. Review captures remain local.

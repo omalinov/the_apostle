@@ -24,3 +24,5 @@ Play as Levski, not as a god-view strategy manager. Actions happen in the world;
 Move with WASD or the arrow keys. Hold Shift to walk slowly. Approach a contact and press E to interact. J opens the journal. Escape closes a panel or pauses play. Switch languages on the title or pause screen.
 
 For the browser check, install Chromium with `npx playwright install chromium` after setup and run `npm run test:e2e`. Playwright starts Vite on port 5182 and writes local review captures to `docs/screenshots/`.
+
+The market square art preview uses local PNG sheets in `public/assets/`. See [art direction](docs/ART_AND_HISTORY.md) and [asset sources](docs/ASSETS.md). The reference stays outside the playable build.

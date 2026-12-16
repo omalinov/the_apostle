@@ -99,3 +99,27 @@ button:focus-visible {
   outline: 2px solid #855b2f;
   outline-offset: 3px;
 }
+aside div:first-child {
+  padding-left: 80px;
+  background: linear-gradient(110deg, #584332, #211612 50%);
+}
+aside div:nth-child(2) {
+  background: linear-gradient(120deg, #efd7ad, #fae9c9 55%, #dcb889);
+  color: #301d12;
+  font-weight: bold;
+  border-color: #694328;
+}
+aside div:nth-child(2) b {
+  color: #442712;
+  font:
+    17px Georgia,
+    serif;
+}
+aside div:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 72px;
+  background: url("/assets/people.png") -36px -5px / 534px auto no-repeat;
+  border-right: 1px solid #98754d;
+}

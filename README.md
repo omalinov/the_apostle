@@ -18,3 +18,9 @@ No remote repository is required. A private Git remote is optional if you want b
 
 ## Core rule
 Play as Levski, not as a god-view strategy manager. Actions happen in the world; menus are primarily informational. Complete the story, influence the legacy. No arbitrary progress grind or forced failure simply because readiness is below 100%.
+
+## Karlovo prototype
+
+Move with WASD or the arrow keys. Hold Shift to walk slowly. Approach a contact and press E to interact. J opens the journal. Escape closes a panel or pauses play. Switch languages on the title or pause screen.
+
+For the browser check, install Chromium with `npx playwright install chromium` after setup and run `npm run test:e2e`. Playwright starts Vite on port 5182 and writes local review captures to `docs/screenshots/`.

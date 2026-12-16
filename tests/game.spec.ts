@@ -38,6 +38,7 @@ test("walk through Karlovo", async ({ page }) => {
   await press("j");
   await expect(panel).toContainText("Nikola");
   await press("Escape");
+  await expect(panel).toBeHidden();
   await walk("d", "x", 780);
   await page.screenshot({ path: "docs/screenshots/karlovo.png" });
   await walk("w", "y", 417, -1);

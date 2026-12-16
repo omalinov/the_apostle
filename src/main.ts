@@ -128,8 +128,16 @@ class Town extends Phaser.Scene {
   art!: ReturnType<typeof district>;
   create() {
     this.art = district(this);
+    // Handle Escape before native dialog cancellation and Phaser's queued input.
+    window.addEventListener("keydown", (e) => {
+      if (e.code !== "Escape") return;
+      e.preventDefault();
+      if (locked || e.repeat) return;
+      if (panel.open) close();
+      else pause();
+    });
     this.input.keyboard!.on("keydown", (e: KeyboardEvent) => {
-      if (e.repeat) return;
+      if (e.repeat || e.code === "Escape") return;
       if (panel.open) {
         if (
           e.code === "KeyJ" &&
@@ -140,10 +148,6 @@ class Town extends Phaser.Scene {
       }
       keys.add(e.code);
       if (e.code === "KeyE") interact();
-      if (e.code === "Escape") {
-        e.preventDefault();
-        pause();
-      }
       if (e.code === "KeyJ")
         show(
           t.journal,

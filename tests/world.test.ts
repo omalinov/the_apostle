@@ -82,3 +82,15 @@ it.each([30, 60] as const)(
     });
   },
 );
+
+it("rechecks proximity when accepting a previously declined offer", () => {
+  const s = fresh();
+  s.x = sites.merchant.x + 42;
+  act(s, "decline");
+  move(s, 1, 0, 40);
+  act(s, "accept");
+  expect(s.stage).toBe("declined");
+  move(s, -1, 0, 40);
+  act(s, "accept");
+  expect(s.stage).toBe("accepted");
+});
